@@ -1,0 +1,54 @@
+# ── Python ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ───────────────────────────────
+forppe/
+venv/
+env/
+.env/
+.venv/
+
+# ── Model outputs (large files) ────────────────────────
+backend/outputs/
+*.mp4
+*.avi
+*.mov
+
+# ── Environment / secrets ─────────────────────────────
+.env
+.env.local
+.env.production
+*.secret
+
+# ── macOS ─────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V4
+.Trashes
+
+# ── Logs ──────────────────────────────────────────────
+*.log
+logs/
+/tmp/
+
+# ── Node.js ───────────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── IDE / editor ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Uvicorn / WatchFiles ───────────────────────────────
+.watchfilesignore

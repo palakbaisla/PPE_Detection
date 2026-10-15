@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anzen Dashboard | PPE Detection</title>
+    <meta name="description" content="Anzen AI safety operations dashboard — live PPE violation detection powered by YOLOv8." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <section class="dashboard-shell app-shell" aria-label="Anzen dashboard">
+
+      <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+      <aside class="sidebar">
+        <a class="brand compact" href="index.html" aria-label="Go to Anzen home">
+          <span class="brand-mark">A</span>
+          <span>Anzen</span>
+        </a>
+        <nav aria-label="Dashboard navigation">
+          <button class="side-link active" type="button" data-view="overview" id="nav-overview">Overview</button>
+          <button class="side-link" type="button" data-view="violations" id="nav-violations">Violations</button>
+          <button class="side-link" type="button" data-view="workers" id="nav-workers">Worker IDs</button>
+          <button class="side-link" type="button" data-view="history" id="nav-history">History</button>
+          <button class="side-link detect-link" type="button" data-view="detect" id="nav-detect">⚡ Detect</button>
+        </nav>
+        <div class="system-card">
+          <span class="live-dot"></span>
+          <div>
+            <strong>Anzen AI backend</strong>
+            <p>Connecting…</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Main ───────────────────────────────────────────────────── -->
+      <main class="dashboard-main">
+
+        <!-- Top bar -->
+        <div class="dashboard-topbar">
+          <div>
+            <p class="section-kicker" id="viewKicker">Supervisor console</p>
+            <h1 id="viewTitle">Safety operations dashboard</h1>
+            <p class="view-summary" id="viewSummary">Live PPE compliance overview — powered by your Anzen AI backend.</p>
+          </div>
+          <div class="topbar-actions">
+            <select id="zoneFilter" aria-label="Filter by zone">
+              <option value="all">All zones</option>
+            </select>
+            <button class="primary-btn small" type="button" data-refresh id="refreshBtn">Refresh</button>
+          </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metric-grid" id="metrics"></div>
+
+        <!-- Overview panels -->
+        <section class="dashboard-grid" id="overviewPanels" aria-label="Overview panels">
+          <article class="panel camera-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Live analysis</p>
+                <h2 id="cameraTitle">Camera 01 — Entry gate</h2>
+              </div>
+              <span class="status-pill critical" id="cameraStatus">Violation</span>
+            </div>
+            <div class="feed">
+              <img src="assets/anzen-hero.png" alt="Demo detection camera frame" />
+              <div class="detection-box vest"></div>
+              <div class="detection-label" id="detectionLabel">No active detection</div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Violation mix</p>
+                <h2>Today by PPE type</h2>
+              </div>
+            </div>
+            <div class="chart" id="violationChart"></div>
+          </article>
+        </section>
+
+        <!-- ── Worker IDs page ─────────────────────────────────────── -->
+        <section id="workerPanels" hidden aria-label="Worker identification">
+
+          <!-- Stats bar -->
+          <div class="worker-stats-bar" id="workerStatsBar">
+            <article class="worker-stat-card">
+              <span class="section-kicker">Total tracked</span>
+              <strong id="wsTotalWorkers">—</strong>
+            </article>
+            <article class="worker-stat-card danger">
+              <span class="section-kicker">With violations</span>
+              <strong id="wsWithViolations">—</strong>
+            </article>
+            <article class="worker-stat-card safe">
+              <span class="section-kicker">Compliant</span>
+              <strong id="wsCompliant">—</strong>
+            </article>
+            <article class="worker-stat-card">
+              <span class="section-kicker">Sustained (10+ frames)</span>
+              <strong id="wsRepeat">—</strong>
+            </article>
+          </div>
+
+          <!-- Most flagged banner -->
+          <div class="most-flagged-banner" id="mostFlaggedBanner" hidden>
+            <div>
+              <p class="section-kicker" style="color:#fff8">Most violations</p>
+              <h2 id="mostFlaggedId" style="margin:0;color:#fff">—</h2>
+              <p id="mostFlaggedCopy" style="margin:0;color:rgba(255,255,255,.8);font-size:.9rem"></p>
+            </div>
+            <span class="status-pill severity-high" style="font-size:.9rem;align-self:center" id="mostFlaggedBadge"></span>
+          </div>
+
+          <!-- Worker cards grid -->
+          <div class="worker-cards-grid" id="workerCardsGrid">
+            <div class="worker-empty-state">
+              <p>Upload a video in the <strong>⚡ Detect</strong> tab to track workers.</p>
+            </div>
+          </div>
+
+          <!-- Hidden compat elements (used by legacy renderWorkerPanels) -->
+          <span id="repeatRiskCount" hidden></span>
+          <span id="repeatRiskCopy" hidden></span>
+        </section>
+
+        <!-- ── Detect panel ────────────────────────────────────────── -->
+        <section id="detectPanel" hidden aria-label="Upload and detect">
+          <div class="detect-grid">
+
+            <!-- Upload card -->
+            <article class="panel detect-upload-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">AI Detection</p>
+                  <h2>Upload video or image</h2>
+                </div>
+              </div>
+
+              <div class="dropzone" id="dropzone" role="button" tabindex="0"
+                   aria-label="Click or drag a file to upload">
+                <div class="dropzone-icon">⬆</div>
+                <p class="dropzone-title">Drag & drop or click to upload</p>
+                <p class="dropzone-hint">MP4 · MOV · AVI &nbsp;|&nbsp; JPG · PNG · WEBP</p>
+                <input id="fileInput" type="file"
+                       accept="video/mp4,video/quicktime,video/x-msvideo,.avi,image/jpeg,image/png,image/webp"
+                       style="display:none" />
+              </div>
+
+              <!-- Progress -->
+              <div id="uploadProgress" hidden>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressBar" style="width:0%"></div>
+                </div>
+                <p class="progress-msg" id="progressMsg">Uploading…</p>
+              </div>
+            </article>
+
+            <!-- Result card -->
+            <article class="panel detect-result-card" id="detectResult" hidden>
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Annotated output</p>
+                  <h2>Detection result</h2>
+                </div>
+              </div>
+
+              <div class="result-media">
+                <video id="resultVideo" controls hidden
+                       style="width:100%;border-radius:8px;background:#000;max-height:360px"></video>
+                <img id="resultImage" hidden alt="Annotated detection result"
+                     style="width:100%;border-radius:8px;max-height:360px;object-fit:contain" />
+              </div>
+
+              <div class="result-stats" id="resultStats"></div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Violations table (hidden on Detect tab) -->
+        <article class="panel table-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker" id="tableKicker">Action queue</p>
+              <h2 id="tableTitle">Recent PPE violations</h2>
+            </div>
+            <input id="searchInput" type="search"
+                   placeholder="Search worker, PPE, zone"
+                   aria-label="Search violations" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th><th>Worker</th><th>Violation</th>
+                  <th>Zone</th><th>Severity</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="violationRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+      </main>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
