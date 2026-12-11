@@ -90,12 +90,14 @@ const loginDialog     = document.querySelector("#loginDialog");
 document.querySelectorAll("[data-open-login]").forEach((btn) =>
   btn.addEventListener("click", () => loginDialog?.showModal())
 );
+document.querySelector("#quickLogin")?.addEventListener("click", () => {
+  window.location.href = "dashboard.html";
+});
+document.querySelector(".login-card .close-btn")?.addEventListener("click", () => {
+  loginDialog?.close();
+});
 document.querySelector(".login-card")?.addEventListener("submit", (e) => {
   e.preventDefault();
-  if (e.submitter?.classList.contains("close-btn")) {
-    loginDialog?.close();
-    return;
-  }
   window.location.href = "dashboard.html";
 });
 document.querySelector("[data-refresh]")?.addEventListener("click", clearAllData);
@@ -339,7 +341,6 @@ function setupDetectPanel() {
       if (progressMsg) progressMsg.textContent = `Error: ${err.message}`;
     } finally {
       if (fileInput) fileInput.value = "";
-    }
     }
   }
 
