@@ -148,15 +148,17 @@ async function fetchLiveData() {
 
     state.data = {
       summary: {
-        activeViolations: totalViolations || "—",
+        activeViolations: latest ? totalViolations : "—",
         resolvedToday: done.length,
-        monitoredWorkers: (latest?.workers?.length) || counts["Person"] || "—",
+        monitoredWorkers: latest
+          ? ((latest.workers?.length) || counts["Person"] || 0)
+          : "—",
         modelConfidence: health.classes
           ? `${Object.keys(health.classes).length} classes`
           : "—",
       },
       zones: state.data.zones,
-      violationMix: violationMix.length ? violationMix : buildFallbackData().violationMix,
+      violationMix: latest ? violationMix : buildFallbackData().violationMix,
       violations: buildViolationRows(counts, latest),
       workers: latest?.workers || [],
     };
@@ -354,14 +356,15 @@ function setupDetectPanel() {
       ...state.data,
       workers,
       violations: buildViolationRows(counts, job),
-      violationMix: violationMix.length ? violationMix : state.data.violationMix,
+      violationMix,
       summary: {
         ...state.data.summary,
-        activeViolations: violationMix.reduce((s, v) => s + v.count, 0) || "—",
-        monitoredWorkers: workers.length || counts["Person"] || "—",
+        activeViolations: violationMix.reduce((s, v) => s + v.count, 0),
+        monitoredWorkers: workers.length || counts["Person"] || 0,
       },
     };
     render(); // refresh all dashboard panels with real data
+    fetchLiveData();
   }
 
   function showImageResult(result) {
@@ -377,6 +380,7 @@ function setupDetectPanel() {
       counts[d.class_name] = (counts[d.class_name] || 0) + 1;
     });
     showStats(counts, null);
+    fetchLiveData();
   }
 
   function showStats(counts, frames) {

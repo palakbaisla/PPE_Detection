@@ -551,11 +551,28 @@ async def predict_image(file: UploadFile = File(...)):
         if not cv2.imwrite(str(output_path), annotated):
             raise HTTPException(status_code=500, detail="Could not save annotated image.")
 
+        detection_counts: dict[str, int] = defaultdict(int)
+        for det in detections:
+            detection_counts[det["class_name"]] += 1
+
+        job = _new_job()
+        job.status = JobStatus.DONE
+        job.progress = 100.0
+        job.message = "Complete"
+        job.finished_at = time.time()
+        job.count = len(detections)
+        job.detections = detections
+        job.detection_counts = dict(detection_counts)
+        job.annotated_image_url = f"/outputs/{output_path.name}"
+        job.workers = []
+
         return {
+            "job_id":              job.job_id,
             "filename":            file.filename,
             "count":               len(detections),
             "detections":          detections,
-            "annotated_image_url": f"/outputs/{output_path.name}",
+            "detection_counts":    job.detection_counts,
+            "annotated_image_url": job.annotated_image_url,
         }
 
     except HTTPException:
