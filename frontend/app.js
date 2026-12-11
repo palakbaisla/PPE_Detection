@@ -11,7 +11,7 @@ const API_BASE =
 // ── API helpers ───────────────────────────────────────────────────────────────
 const api = {
   async health() {
-    const r = await fetch(`${API_BASE}/health`);
+    const r = await fetch(`${API_BASE}/health`, { cache: "no-store" });
     return r.json();
   },
   async getJob(jobId) {
@@ -90,7 +90,12 @@ const loginDialog     = document.querySelector("#loginDialog");
 document.querySelectorAll("[data-open-login]").forEach((btn) =>
   btn.addEventListener("click", () => loginDialog?.showModal())
 );
-document.querySelector("#quickLogin")?.addEventListener("click", () => {
+document.querySelector(".login-card")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (e.submitter?.classList.contains("close-btn")) {
+    loginDialog?.close();
+    return;
+  }
   window.location.href = "dashboard.html";
 });
 document.querySelector("[data-refresh]")?.addEventListener("click", fetchLiveData);
@@ -120,9 +125,15 @@ if (metricsEl) {
 
 // ── Live data fetch ───────────────────────────────────────────────────────────
 async function fetchLiveData() {
+  const refreshBtn = document.querySelector("[data-refresh]");
+  if (refreshBtn) {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "Refreshing…";
+  }
+
   try {
     const health = await api.health();
-    const jobs   = await fetch(`${API_BASE}/jobs`).then((r) => r.json()).catch(() => []);
+    const jobs   = await fetch(`${API_BASE}/jobs`, { cache: "no-store" }).then((r) => r.json()).catch(() => []);
     const done   = jobs.filter((j) => j.status === "done");
     const latest = done[0];
     const counts = latest?.detection_counts || {};
@@ -152,14 +163,20 @@ async function fetchLiveData() {
 
     render();
 
-    const sysCard = document.querySelector(".system-card p");
-    if (sysCard) sysCard.textContent = "Live backend ✓";
-    const liveDot = document.querySelector(".live-dot");
-    if (liveDot) liveDot.style.background = "#22c55e";
+    if (refreshBtn) {
+      refreshBtn.textContent = "Refreshed ✓";
+      setTimeout(() => {
+        refreshBtn.textContent = "Refresh";
+        refreshBtn.disabled = false;
+      }, 1200);
+    }
 
-  } catch {
-    const sysCard = document.querySelector(".system-card p");
-    if (sysCard) sysCard.textContent = "Backend offline";
+  } catch (err) {
+    console.error("Failed to fetch live data:", err);
+    if (refreshBtn) {
+      refreshBtn.textContent = "Refresh";
+      refreshBtn.disabled = false;
+    }
     render(); // render with fallback
   }
 }

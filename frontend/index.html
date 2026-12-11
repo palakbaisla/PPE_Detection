@@ -19,7 +19,7 @@
         <a href="#why">Why</a>
         <a href="#workflow">How it works</a>
         <a href="#stack">Stack</a>
-        <button class="nav-login" type="button" data-open-login>Demo login</button>
+        <button class="nav-login" type="button" data-open-login>Login</button>
       </nav>
     </header>
 
@@ -33,10 +33,6 @@
           <p class="hero-copy">
             A YOLO-powered PPE kit detection system that monitors helmet, vest, glove, goggle, and mask compliance from site cameras, then turns every violation into clear dashboard action.
           </p>
-          <div class="hero-actions">
-            <button class="primary-btn" type="button" data-open-login>Open dashboard</button>
-            <button class="secondary-btn" type="button" data-open-login>View demo dashboard</button>
-          </div>
         </div>
       </section>
 
@@ -112,17 +108,17 @@
       <form method="dialog" class="login-card">
         <button class="close-btn" value="close" aria-label="Close login">x</button>
         <span class="brand-mark">A</span>
-        <h2>Open Anzen demo</h2>
-        <p>Use quick login to enter the supervisor dashboard with sample PPE violation data.</p>
+        <h2>Sign in to Anzen</h2>
+        <p>Sign in to open the supervisor safety dashboard.</p>
         <label>
           Email
-          <input type="email" value="supervisor@anzen.demo" />
+          <input type="email" value="supervisor@anzen.demo" required />
         </label>
         <label>
           Password
-          <input type="password" value="anzen-demo" />
+          <input type="password" value="anzen-demo" required />
         </label>
-        <button class="primary-btn" type="button" id="quickLogin">Quick login</button>
+        <button class="primary-btn" type="submit" id="quickLogin">Login</button>
       </form>
     </dialog>
 
