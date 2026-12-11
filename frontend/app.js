@@ -1,9 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Anzen AI — Frontend App
-// Wired to the FastAPI backend at http://localhost:8000
+// Wired to the FastAPI backend (localhost:8000 in local split dev, same-origin in production)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const API_BASE = "http://localhost:8000";
+const API_BASE =
+  window.location.port === "4173"
+    ? "http://localhost:8000"
+    : window.location.origin;
 
 // ── API helpers ───────────────────────────────────────────────────────────────
 const api = {

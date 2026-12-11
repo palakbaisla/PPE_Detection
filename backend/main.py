@@ -31,6 +31,7 @@ import cv2
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from ultralytics import YOLO
 
@@ -39,8 +40,9 @@ from ultralytics import YOLO
 # Configuration
 # ──────────────────────────────────────────────────
 
-BASE_DIR    = Path(__file__).resolve().parent
-MODEL_PATH  = BASE_DIR / "best.pt"
+BASE_DIR     = Path(__file__).resolve().parent
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
+MODEL_PATH   = BASE_DIR / "best.pt"
 OUTPUT_DIR  = BASE_DIR / "outputs"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -496,7 +498,18 @@ async def _run_video_job(job: Job, input_path: Path, output_path: Path):
 
 @app.get("/", tags=["meta"])
 def home():
+    index_file = FRONTEND_DIR / "index.html"
+    if index_file.is_file():
+        return FileResponse(index_file)
     return {"app": "Anzen AI", "version": "2.0.0", "status": "running", "docs": "/docs"}
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard_page():
+    dashboard_file = FRONTEND_DIR / "dashboard.html"
+    if dashboard_file.is_file():
+        return FileResponse(dashboard_file)
+    raise HTTPException(status_code=404, detail="Dashboard not found.")
 
 
 @app.get("/health", tags=["meta"])
@@ -685,3 +698,8 @@ def get_output(filename: str):
         raise HTTPException(status_code=404, detail="Unsupported output type.")
 
     return FileResponse(path=path, media_type=media_type, filename=safe)
+
+
+# Mount frontend static files last so API routes take precedence
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

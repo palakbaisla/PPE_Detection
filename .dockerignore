@@ -1,0 +1,13 @@
+.git
+.gitignore
+.DS_Store
+**/__pycache__
+*.pyc
+backend/forppe
+backend/outputs
+*.mp4
+*.avi
+*.mov
+*.log
+.env
+.env.*
