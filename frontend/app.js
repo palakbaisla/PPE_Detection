@@ -149,8 +149,12 @@ async function clearAllData() {
   const resultBox = document.querySelector("#detectResult");
   const videoOut  = document.querySelector("#resultVideo");
   const imageOut  = document.querySelector("#resultImage");
-  const statsEl   = document.querySelector("#detectStats");
+  const statsEl   = document.querySelector("#resultStats");
+  const progress  = document.querySelector("#uploadProgress");
+  const fileInput = document.querySelector("#fileInput");
   if (resultBox) resultBox.hidden = true;
+  if (progress)  progress.hidden  = true;
+  if (fileInput) fileInput.value  = "";
   if (videoOut) { videoOut.removeAttribute("src"); videoOut.hidden = true; }
   if (imageOut) { imageOut.removeAttribute("src"); imageOut.hidden = true; }
   if (statsEl)  statsEl.innerHTML = "";
@@ -333,6 +337,9 @@ function setupDetectPanel() {
       }
     } catch (err) {
       if (progressMsg) progressMsg.textContent = `Error: ${err.message}`;
+    } finally {
+      if (fileInput) fileInput.value = "";
+    }
     }
   }
 
