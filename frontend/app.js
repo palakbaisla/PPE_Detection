@@ -98,7 +98,7 @@ document.querySelector(".login-card")?.addEventListener("submit", (e) => {
   }
   window.location.href = "dashboard.html";
 });
-document.querySelector("[data-refresh]")?.addEventListener("click", fetchLiveData);
+document.querySelector("[data-refresh]")?.addEventListener("click", clearAllData);
 
 zoneFilter?.addEventListener("change", (e) => {
   state.zone = e.target.value;
@@ -121,6 +121,49 @@ document.querySelectorAll("[data-view]").forEach((btn) => {
 if (metricsEl) {
   fetchLiveData();
   setupDetectPanel();
+}
+
+// ── Clear all data (Refresh button) ───────────────────────────────────────────
+async function clearAllData() {
+  const refreshBtn = document.querySelector("[data-refresh]");
+  if (refreshBtn) {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "Clearing…";
+  }
+
+  try {
+    await fetch(`${API_BASE}/jobs`, { method: "DELETE" });
+  } catch (err) {
+    console.error("Failed to clear backend jobs:", err);
+  }
+
+  const modelInfo = state.data?.summary?.modelConfidence || "—";
+  state.zone = "all";
+  state.query = "";
+  if (searchInput) searchInput.value = "";
+
+  state.data = buildFallbackData();
+  state.data.summary.modelConfidence = modelInfo;
+  state.data.workers = [];
+
+  const resultBox = document.querySelector("#detectResult");
+  const videoOut  = document.querySelector("#resultVideo");
+  const imageOut  = document.querySelector("#resultImage");
+  const statsEl   = document.querySelector("#detectStats");
+  if (resultBox) resultBox.hidden = true;
+  if (videoOut) { videoOut.removeAttribute("src"); videoOut.hidden = true; }
+  if (imageOut) { imageOut.removeAttribute("src"); imageOut.hidden = true; }
+  if (statsEl)  statsEl.innerHTML = "";
+
+  render();
+
+  if (refreshBtn) {
+    refreshBtn.textContent = "Cleared ✓";
+    setTimeout(() => {
+      refreshBtn.textContent = "Refresh";
+      refreshBtn.disabled = false;
+    }, 1200);
+  }
 }
 
 // ── Live data fetch ───────────────────────────────────────────────────────────

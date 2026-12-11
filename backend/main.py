@@ -689,6 +689,16 @@ def list_jobs():
     )
 
 
+@app.delete("/jobs", tags=["jobs"])
+def clear_jobs():
+    """Clear all stored jobs and generated output files."""
+    _jobs.clear()
+    for f in OUTPUT_DIR.iterdir():
+        if f.is_file():
+            f.unlink(missing_ok=True)
+    return {"status": "cleared"}
+
+
 # ──────────────────────────────────────────────────
 # Serve output files
 # ──────────────────────────────────────────────────
