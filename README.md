@@ -121,8 +121,7 @@ node server.js
 
 | URL | Description |
 |-----|-------------|
-| https://ppedetection-production-35555b5e.up.railway.app/ | Landing page |
-| https://ppedetection-production-35555b5e.up.railway.app/dashboard.html | Supervisor dashboard |
+| https://ppedetection-production-35555b5e.up.railway.app/ | Live Application |
 
 ---
 
