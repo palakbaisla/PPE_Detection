@@ -121,9 +121,8 @@ node server.js
 
 | URL | Description |
 |-----|-------------|
-| http://localhost:4173 | Landing page |
-| http://localhost:4173/dashboard.html | Supervisor dashboard |
-| http://localhost:8000/docs | FastAPI Swagger UI |
+| https://ppedetection-production-35555b5e.up.railway.app/ | Landing page |
+| https://ppedetection-production-35555b5e.up.railway.app/dashboard.html | Supervisor dashboard |
 
 ---
 
