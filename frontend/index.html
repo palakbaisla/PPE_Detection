@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anzen | PPE Kit Detection</title>
+    <link rel="icon" type="image/svg+xml" href="assets/anzen-hardhat-logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,12 +13,13 @@
   <body>
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="Anzen home">
-        <span class="brand-mark">A</span>
+        <img class="brand-mark" src="assets/anzen-hardhat-logo.svg" alt="" />
         <span>Anzen</span>
       </a>
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#why">Why</a>
         <a href="#workflow">How it works</a>
+        <a href="#product-demo">Demo</a>
         <a href="#stack">Stack</a>
         <button class="nav-login" type="button" data-open-login>Login</button>
       </nav>
@@ -86,6 +88,86 @@
         </div>
       </section>
 
+      <section class="section product-demo" id="product-demo">
+        <div class="section-heading">
+          <p class="section-kicker">See Anzen in action</p>
+          <h2>One clip. Clear safety actions.</h2>
+          <p>Upload footage, review AI detections, and see the follow-up items in one supervisor workflow.</p>
+        </div>
+
+        <div class="demo-workspace">
+          <article class="demo-card">
+            <div class="demo-card-heading">
+              <div>
+                <p class="section-kicker">Step 1 · Upload</p>
+                <h3>Choose site footage</h3>
+              </div>
+              <span class="demo-step-icon" aria-hidden="true">↑</span>
+            </div>
+            <div class="demo-upload">
+              <span class="demo-upload-icon" aria-hidden="true">＋</span>
+              <strong>Drop a video or image here</strong>
+              <span>MP4 · MOV · AVI · JPG · PNG</span>
+              <span class="demo-upload-button">Browse files</span>
+            </div>
+            <p class="demo-caption">Demo preview — uploads are available in the dashboard.</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-card-heading">
+              <div>
+                <p class="section-kicker">Step 2 · Review</p>
+                <h3>Annotated detection</h3>
+              </div>
+              <span class="demo-live-status"><span aria-hidden="true"></span> Analysis complete</span>
+            </div>
+            <video class="demo-video" src="assets/anzen-live-analysis.mp4"
+                   controls muted loop playsinline preload="metadata"
+                   aria-label="Demo annotated PPE detection video"></video>
+            <div class="demo-detection-tags" aria-label="Detected classes">
+              <span>Person <strong>4</strong></span>
+              <span>Hardhat <strong>3</strong></span>
+              <span>Safety Vest <strong>3</strong></span>
+              <span class="demo-tag-alert">NO-Hardhat <strong>1</strong></span>
+            </div>
+          </article>
+        </div>
+
+        <article class="demo-card demo-queue">
+          <div class="demo-card-heading">
+            <div>
+              <p class="section-kicker">Step 3 · Respond</p>
+              <h3>Recent PPE violations</h3>
+            </div>
+            <span class="demo-queue-count">2 sample alerts</span>
+          </div>
+          <div class="demo-table-wrap">
+            <table class="demo-table">
+              <thead>
+                <tr><th>Worker</th><th>Violation</th><th>Zone</th><th>Severity</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>W-014</strong></td>
+                  <td>NO-Hardhat</td>
+                  <td>Entry gate</td>
+                  <td><span class="demo-severity high">High</span></td>
+                  <td><span class="demo-status">Needs review</span></td>
+                </tr>
+                <tr>
+                  <td><strong>W-008</strong></td>
+                  <td>NO-Safety Vest</td>
+                  <td>Loading bay</td>
+                  <td><span class="demo-severity medium">Medium</span></td>
+                  <td><span class="demo-status">Open</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="demo-caption">Example dashboard data for demonstration.</p>
+        </article>
+      </section>
+
       <section class="section stack" id="stack">
         <div>
           <p class="section-kicker">Project architecture</p>
@@ -104,10 +186,27 @@
       </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Anzen home">
+          <img class="brand-mark" src="assets/anzen-hardhat-logo.svg" alt="" />
+          <span>Anzen</span>
+        </a>
+        <p>AI-powered PPE detection for safer construction sites.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#why">Why</a>
+        <a href="#workflow">How it works</a>
+        <a href="#product-demo">Demo</a>
+        <a href="#stack">Stack</a>
+      </nav>
+      <p class="footer-copy">© 2026 Anzen AI</p>
+    </footer>
+
     <dialog class="login-modal" id="loginDialog">
       <form class="login-card">
         <button class="close-btn" type="button" aria-label="Close login">x</button>
-        <span class="brand-mark">A</span>
+        <img class="brand-mark" src="assets/anzen-hardhat-logo.svg" alt="" />
         <h2>Sign in to Anzen</h2>
         <p>Sign in to open the supervisor safety dashboard.</p>
         <label>
