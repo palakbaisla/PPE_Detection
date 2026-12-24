@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anzen Dashboard | PPE Detection</title>
     <meta name="description" content="Anzen AI safety operations dashboard — live PPE violation detection powered by YOLOv8." />
+    <link rel="icon" type="image/svg+xml" href="assets/anzen-hardhat-logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,17 +15,33 @@
     <section class="dashboard-shell app-shell" aria-label="Anzen dashboard">
 
       <!-- ── Sidebar ─────────────────────────────────────────────────── -->
-      <aside class="sidebar">
-        <a class="brand compact" href="index.html" aria-label="Go to Anzen home">
-          <span class="brand-mark">A</span>
-          <span>Anzen</span>
-        </a>
-        <nav aria-label="Dashboard navigation">
-          <button class="side-link active" type="button" data-view="overview" id="nav-overview">Overview</button>
-          <button class="side-link" type="button" data-view="violations" id="nav-violations">Violations</button>
-          <button class="side-link" type="button" data-view="workers" id="nav-workers">Worker IDs</button>
-          <button class="side-link" type="button" data-view="history" id="nav-history">History</button>
-          <button class="side-link detect-link" type="button" data-view="detect" id="nav-detect">⚡ Detect</button>
+      <aside class="sidebar" id="dashboardSidebar">
+        <div class="sidebar-brand-row">
+          <a class="brand compact" href="index.html" aria-label="Go to Anzen home">
+            <img class="brand-mark" src="assets/anzen-hardhat-logo.svg" alt="" />
+            <span>Anzen</span>
+          </a>
+          <button class="sidebar-toggle" id="sidebarToggle" type="button"
+                  aria-label="Collapse sidebar" aria-expanded="true" aria-controls="dashboardNav">
+            <span aria-hidden="true">‹</span>
+          </button>
+        </div>
+        <nav id="dashboardNav" aria-label="Dashboard navigation">
+          <button class="side-link active" type="button" data-view="overview" id="nav-overview" aria-label="Overview" title="Overview">
+            <span class="side-link-icon" aria-hidden="true">◫</span><span class="side-link-label">Overview</span>
+          </button>
+          <button class="side-link" type="button" data-view="violations" id="nav-violations" aria-label="Violations" title="Violations">
+            <span class="side-link-icon" aria-hidden="true">⚠</span><span class="side-link-label">Violations</span>
+          </button>
+          <button class="side-link" type="button" data-view="workers" id="nav-workers" aria-label="Worker IDs" title="Worker IDs">
+            <span class="side-link-icon" aria-hidden="true">♙</span><span class="side-link-label">Worker IDs</span>
+          </button>
+          <button class="side-link" type="button" data-view="history" id="nav-history" aria-label="History" title="History">
+            <span class="side-link-icon" aria-hidden="true">◷</span><span class="side-link-label">History</span>
+          </button>
+          <button class="side-link detect-link" type="button" data-view="detect" id="nav-detect" aria-label="Detect" title="Detect">
+            <span class="side-link-icon" aria-hidden="true">⚡</span><span class="side-link-label">Detect</span>
+          </button>
         </nav>
       </aside>
 
@@ -43,6 +60,46 @@
               <option value="all">All zones</option>
             </select>
             <button class="primary-btn small" type="button" data-refresh id="refreshBtn">Refresh</button>
+            <details class="notification-menu">
+              <summary class="notification-toggle" aria-label="Notifications, 3 unread">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+                </svg>
+                <span class="notification-count" aria-hidden="true">3</span>
+              </summary>
+              <section class="notification-popover" aria-label="Notifications">
+                <div class="notification-heading">
+                  <h2>Notifications</h2>
+                  <span>Demo</span>
+                </div>
+                <ul class="notification-list">
+                  <li class="notification-item">
+                    <span class="notification-indicator danger" aria-hidden="true"></span>
+                    <div>
+                      <strong>Missing hardhat detected</strong>
+                      <p>Entry gate · Worker W-014</p>
+                      <time datetime="2026-12-24T10:42">2 min ago</time>
+                    </div>
+                  </li>
+                  <li class="notification-item">
+                    <span class="notification-indicator warning" aria-hidden="true"></span>
+                    <div>
+                      <strong>Safety vest violation</strong>
+                      <p>Loading bay · Worker W-008</p>
+                      <time datetime="2026-12-24T10:35">9 min ago</time>
+                    </div>
+                  </li>
+                  <li class="notification-item">
+                    <span class="notification-indicator success" aria-hidden="true"></span>
+                    <div>
+                      <strong>Video analysis complete</strong>
+                      <p>Scaffold A · 12 workers tracked</p>
+                      <time datetime="2026-12-24T10:21">23 min ago</time>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+            </details>
           </div>
         </div>
 
@@ -60,9 +117,9 @@
               <span class="status-pill critical" id="cameraStatus">Violation</span>
             </div>
             <div class="feed">
-              <img src="assets/anzen-hero.png" alt="Demo detection camera frame" />
-              <div class="detection-box vest"></div>
-              <div class="detection-label" id="detectionLabel">No active detection</div>
+              <video id="liveAnalysisVideo" src="assets/anzen-live-analysis.mp4"
+                     autoplay muted loop playsinline controls
+                     aria-label="Annotated live PPE analysis video"></video>
             </div>
           </article>
 
@@ -203,6 +260,6 @@
       </main>
     </section>
 
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

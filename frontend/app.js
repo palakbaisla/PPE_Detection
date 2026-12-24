@@ -79,7 +79,6 @@ const workerPanels    = document.querySelector("#workerPanels");
 const detectPanel     = document.querySelector("#detectPanel");
 const cameraTitle     = document.querySelector("#cameraTitle");
 const cameraStatus    = document.querySelector("#cameraStatus");
-const detectionLabel  = document.querySelector("#detectionLabel");
 const mostFlaggedId   = document.querySelector("#mostFlaggedId");
 const mostFlaggedCopy = document.querySelector("#mostFlaggedCopy");
 const repeatRiskCount = document.querySelector("#repeatRiskCount");
@@ -117,6 +116,17 @@ document.querySelectorAll("[data-view]").forEach((btn) => {
     btn.classList.add("active");
     renderViewHeader(); renderWorkerPanels(); renderRows();
   });
+});
+
+const dashboardSidebar = document.querySelector("#dashboardSidebar");
+const dashboardShell = document.querySelector(".dashboard-shell");
+const sidebarToggle = document.querySelector("#sidebarToggle");
+sidebarToggle?.addEventListener("click", () => {
+  const isCollapsed = dashboardSidebar?.classList.toggle("collapsed") || false;
+  dashboardShell?.classList.toggle("sidebar-collapsed", isCollapsed);
+  sidebarToggle.setAttribute("aria-expanded", String(!isCollapsed));
+  sidebarToggle.setAttribute("aria-label", isCollapsed ? "Expand sidebar" : "Collapse sidebar");
+  sidebarToggle.querySelector("span").textContent = isCollapsed ? "›" : "‹";
 });
 
 // ── Boot ──────────────────────────────────────────────────────────────────────
@@ -506,19 +516,17 @@ function renderChart() {
 }
 
 function renderLivePanel() {
-  if (!cameraTitle || !cameraStatus || !detectionLabel) return;
+  if (!cameraTitle || !cameraStatus) return;
   const row = getZoneViolations().find((v) => v.status !== "Resolved") || getZoneViolations()[0];
   if (!row) {
     cameraTitle.textContent  = state.zone === "all" ? "All camera zones" : state.zone;
     cameraStatus.textContent = "Clear";
     cameraStatus.className   = "status-pill severity-low";
-    detectionLabel.textContent = "No active detection";
     return;
   }
   cameraTitle.textContent  = `${row.camera || "Camera"} — ${row.zone}`;
   cameraStatus.textContent = row.status === "Resolved" ? "Resolved" : "Violation";
   cameraStatus.className   = `status-pill ${severityClass(row.severity)}`;
-  detectionLabel.textContent = `${row.item} — ${row.worker}`;
 }
 
 function renderWorkerPanels() {
